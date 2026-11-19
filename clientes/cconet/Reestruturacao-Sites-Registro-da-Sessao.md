@@ -2,7 +2,7 @@
 
 **Registro da sessão de trabalho**
 Agência: MarkSeg · Cliente: CCONet Sistemas (grupo CCONet + CPN Tecnologia)
-Período: 06/10/2026 a 30/10/2026
+Período: 06/10/2026 a 19/11/2026
 
 ---
 
@@ -10,6 +10,8 @@ Período: 06/10/2026 a 30/10/2026
 > foi decidido ao longo da sessão. Não é transcrição literal: a primeira parte da conversa
 > foi compactada pelo sistema e está reconstruída a partir do resumo da sessão. Da seção
 > "Layouts" em diante, o registro acompanha a conversa pedido a pedido.
+>
+> **Atualizado em 19/11/2026** com a fase de implementação (seção 13).
 
 ---
 
@@ -27,6 +29,7 @@ Período: 06/10/2026 a 30/10/2026
 10. [Achados e correções, inclusive erros meus](#10-achados-e-correções-inclusive-erros-meus)
 11. [Pendências abertas](#11-pendências-abertas)
 12. [Notas técnicas](#12-notas-técnicas)
+13. [Fase 6 · Aprovação e implementação](#13-fase-6--aprovação-e-implementação)
 
 ---
 
@@ -481,6 +484,7 @@ Todos gerados e enviados. Caminho no contêiner da sessão:
 | `Layout-Home-CCONet.pdf` | 1 | Folha contínua 1440 × 6370px |
 | `Layout-Home-CPN-Tecnologia.pdf` | 1 | Folha contínua 1440 × 5985px |
 | `Layout-Home-HUB4-Mobility.pdf` | 1 | Folha contínua 1440 × 5806px |
+| `CCONet-Home-Elementor.zip` | 20 arquivos | Pacote de implementação (ver seção 13) |
 
 **Layouts publicados como páginas navegáveis:**
 
@@ -587,6 +591,9 @@ esta semana, independente do redesenho" estão paradas:
 **Pergunta que precede todas:** existe desenvolvedor ou agência que mantém esses sites hoje?
 Se existir, o acesso passa por essa pessoa.
 
+**Situação em 19/11:** o cliente concedeu acesso à hospedagem. O acesso está com a agência,
+não com esta sessão, que roda num contêiner na nuvem sem ponte para a máquina da agência.
+
 ### Da agência
 
 - Atualizar o documento de auditoria do muralha.digital com o achado do `/en/`
@@ -654,5 +661,133 @@ Depois rodei varredura procurando vírgula dupla, dois-pontos duplicado e frase 
 minúscula, e corrigi à mão 19 trechos em que a regra automática produziu leitura ruim.
 
 ---
+---
 
-*Registro produzido em 30/10/2026 · MarkSeg*
+## 13. Fase 6 · Aprovação e implementação
+
+### 18/11 · a pergunta que abriu a fase
+
+> "sobre o site da cconet, consegue subir o layout novo que fizemos na mesma url do atual?"
+
+A resposta na época foi não, por quatro motivos independentes. Vale registrar porque três
+deles continuam valendo mesmo depois do acesso liberado.
+
+| Bloqueio | Situação |
+|---|---|
+| Acesso à hospedagem nunca pedido | **Resolvido.** Cliente concedeu em 18/11 |
+| Não é "subir um arquivo": o site é WordPress + Elementor, o layout é HTML estático | **Resolvido.** Decidido reconstruir no Elementor |
+| É só a home. As outras 27 páginas seguem no design antigo | **Aberto** |
+| GA4 sem linha de base e mapa de 41 redirecionamentos não executado | **Aberto** |
+
+### O que este ambiente alcança
+
+Verificado em 18/11, e é o fato que define quem faz o quê:
+
+```
+ssh  NÃO    sftp NÃO    scp NÃO    rsync NÃO    ftp NÃO    wp-cli NÃO
+porta 22 → BLOQUEADA         HTTPS até cconet.com.br → 200 OK
+```
+
+Só sai HTTPS por proxy. **A sessão não consegue publicar no servidor do cliente.**
+Em 19/11 foi pedido para operar o WordPress aberto no Chrome da agência: também não,
+não há ferramenta de navegador nesta sessão e a lista de pastas de computador conectadas
+voltou vazia. A execução é da agência; a sessão entrega o material.
+
+### O pacote de implementação
+
+`CCONet-Home-Elementor.zip`, 20 arquivos, montado a partir do layout publicado.
+
+| Arquivo | Função |
+|---|---|
+| `elementor-cconet-home.json` | Template Elementor, 12 seções rotuladas, 36 elementos, IDs únicos |
+| `cconet-home.scoped.css` | Folha de estilo isolada sob `.cco` |
+| `cconet-home.css` | Versão original, sem isolamento, para referência |
+| `cconet-home.html` | HTML do corpo |
+| `index.html` | Página completa, para comparação |
+| `img/` | As 11 imagens referenciadas |
+| `teste-isolamento.html` | Prova do isolamento |
+| `LEIA-ME.md` | Passo a passo de instalação |
+
+### Decisão de abordagem no Elementor
+
+O template usa **widgets HTML**, um por seção, mais a folha de estilo.
+
+**A favor:** importa limpo, renderiza idêntico ao aprovado, fica pronto em minutos.
+**Contra:** o cliente edita texto dentro do widget HTML, não pelos campos visuais.
+
+A alternativa, remontar com widgets nativos, dá edição visual mas é refazer do zero, e as
+seções com gradiente, SVG e grade customizada precisariam de CSS adicional de qualquer
+forma. Recomendação registrada: subir em HTML agora e converter seção por seção depois,
+se a edição visual fizer falta.
+
+### O problema do CSS global, encontrado e resolvido
+
+A folha de estilo original tinha seletores globais: `section`, `body`, `h1`, `p`, `a`,
+`footer`, `nav`. Dentro do WordPress, aquilo reestilizaria o cabeçalho e o rodapé do tema.
+
+Isolei tudo sob a classe `.cco`, mantendo `:root`, `@font-face` e `@keyframes` globais, e
+convertendo `body{...}` em `.cco{...}`. Conferência automática: **zero seletores
+escaparam**. Depois montei uma página de teste com cabeçalho e rodapé de tema simulados em
+volta, com `<section>`, `<p>`, `<a>` e `<h1>` próprios, e renderizei: o tema ficou intacto
+e o layout saiu idêntico. O arquivo de teste foi para dentro do pacote.
+
+### 19/11 · achados do print do WordPress
+
+O print do admin aberto trouxe três coisas que não estavam mapeadas:
+
+**1. "Muralha Digital®" está no menu principal do cconet.com.br.** Com o símbolo de marca
+registrada, no lugar mais visível do site. As auditorias tinham mapeado o ® no
+muralha.digital e no site da CPN, mas não aqui. Subir a home nova mantendo o cabeçalho do
+tema deixa a marca contestada afirmada com ® logo acima de uma home escrita para nunca
+nomeá-la. Contraria o guardrail do João.
+
+**2. O menu inteiro está na nomenclatura antiga.** "Muralha Digital®", "Multiagência",
+"A Plataforma CCONet". A home nova fala de HUB4 Cities e dos oito módulos. Menu e conteúdo
+se contradizem na mesma tela. Resolve-se montando o header no Theme Builder com a seção 00
+do template, ou editando o menu em Aparência → Menus.
+
+**3. Rank Math instalado e 23 atualizações pendentes.** O Rank Math manda no title e na
+meta description da home, então o `<title>` do nosso HTML é ignorado: os valores aprovados
+precisam ser colados no snippet do Rank Math. As 23 atualizações não bloqueiam, mas
+aumentam o risco de a restauração de backup dar trabalho.
+
+### Sequência de publicação registrada
+
+1. Backup completo, arquivos e banco, confirmado na lista antes de seguir
+2. `img/` por FTP para `/wp-content/uploads/cconet-home/`
+3. Importar o JSON em Elementor → Modelos → Importar
+4. Trocar `__IMGBASE__` pela URL de uploads (12 ocorrências)
+5. Abrir a home no Elementor, apagar o conteúdo atual, inserir o modelo
+6. Ocultar título e usar layout Elementor em tela cheia
+7. Header no Theme Builder, ou editar o menu
+8. Preencher o snippet do Rank Math
+9. Conferir em 1440, 820 e 390 px
+
+**GA4 antes de publicar.** Quinze minutos, e é a última chance de ter linha de base.
+
+### Ressalvas técnicas do pacote
+
+- O `<style>` dentro do widget HTML só sobrevive se quem salvar for administrador. O
+  WordPress remove `<style>` e `<svg>` de quem não tem `unfiltered_html`
+- Em multisite, nem o administrador tem essa permissão por padrão. Nesse caso o CSS vai
+  para o tema filho ou para Aparência → Personalizar → CSS adicional
+- A fonte Inter vem do Google Fonts. Se houver política de LGPD sobre isso, servir local
+
+---
+
+## Estado em 19/11/2026
+
+**Feito:** auditorias dos três sites, copy dos três sites, layouts das três homes,
+documento da decisão de arquitetura, pacote de implementação da home da CCONet.
+
+**Aprovado pelo cliente:** o layout da home da CCONet.
+
+**Em execução pela agência:** a montagem no Elementor e a publicação.
+
+**Aberto e bloqueante:** GA4 sem linha de base, mapa de 41 redirecionamentos, as outras
+27 páginas no design antigo, o ® no menu do cconet.com.br, e as nove pendências de
+conteúdo listadas na seção 11.
+
+---
+
+*Registro produzido em 30/10/2026, atualizado em 19/11/2026 · MarkSeg*
