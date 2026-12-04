@@ -1,0 +1,586 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"><style>/* Layout: coluna de 1200px, réguas finas de ponta a ponta, malha isométrica herdada do cubo da marca.
+   Cor: os quatro valores exatos do logotipo; gradiente oficial dos ícones HUB4 reservado a botões e ícones. */
+:root{
+  --petrol:#005470; --cyan:#008A9D; --char:#423F40; --grey:#5C5B60;
+  --grad:linear-gradient(135deg,#0D94A6 0%,#175974 100%);
+  --grad-hover:linear-gradient(135deg,#0FA4B8 0%,#1B6786 100%);
+
+  --bg:#F5F8F9; --surface:#FFFFFF; --surface-2:#EFF4F6; --deep:#07222B;
+  --ink:#0E2932; --ink-2:#44585F; --ink-3:#7A8D93;
+  --line:#DBE4E7; --line-soft:#E9EFF1;
+  --accent:#00707F; --accent-soft:#E4F2F4;
+  --on-deep:#EAF2F4; --on-deep-2:#9FBAC2;
+
+  --ff:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --r:10px; --r-sm:6px; --r-chip:8px;
+  --col:1200px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#071318; --surface:#0C1E25; --surface-2:#0A1A20; --deep:#050F13;
+  --ink:#E7EFF1; --ink-2:#A6BAC1; --ink-3:#6E868D;
+  --line:#1B3139; --line-soft:#13262D;
+  --accent:#49C4D5; --accent-soft:#0C262C;
+  --on-deep:#E7EFF1; --on-deep-2:#8FA9B1;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#071318; --surface:#0C1E25; --surface-2:#0A1A20; --deep:#050F13;
+  --ink:#E7EFF1; --ink-2:#A6BAC1; --ink-3:#6E868D;
+  --line:#1B3139; --line-soft:#13262D;
+  --accent:#49C4D5; --accent-soft:#0C262C;
+  --on-deep:#E7EFF1; --on-deep-2:#8FA9B1;
+  color-scheme:dark;
+}
+.cco,.cco *{box-sizing:border-box}
+.cco{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--ff);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv05" 1,"ss01" 1;
+}
+.cco h1,.cco h2,.cco h3,.cco h4{margin:0;text-wrap:balance;letter-spacing:-.028em;font-weight:600;line-height:1.1}
+.cco p{margin:0}
+.cco a{color:inherit;text-decoration:none}
+.cco img{max-width:100%;display:block}
+.cco .wrap{max-width:var(--col);margin:0 auto;padding-inline:24px}
+.cco .lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cco .num{font-variant-numeric:tabular-nums}
+
+/* ---------- botões ---------- */
+.cco .btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+  padding:13px 24px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.cco .btn-1{background:var(--grad);color:#fff;box-shadow:0 1px 2px rgba(0,84,112,.22),0 8px 22px -10px rgba(0,84,112,.5)}
+.cco .btn-1:hover{background:var(--grad-hover);transform:translateY(-1px);box-shadow:0 2px 4px rgba(0,84,112,.24),0 14px 28px -12px rgba(0,84,112,.55)}
+.cco .btn-2{background:transparent;color:var(--ink);border-color:var(--line)}
+.cco .btn-2:hover{border-color:var(--cyan);color:var(--accent)}
+.cco .btn-ghost{background:rgba(255,255,255,.07);color:var(--on-deep);border-color:rgba(255,255,255,.18)}
+.cco .btn-ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32)}
+.cco .btn svg{width:15px;height:15px;flex:none}
+.cco a:focus-visible,.cco button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:var(--r-sm)}
+
+/* ---------- cabeçalho ---------- */
+.cco .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft)}
+.cco .top-in{display:flex;align-items:center;gap:30px;height:74px}
+.cco .logo img{height:34px;width:auto}
+.cco .logo .dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo .lt{display:none}
+ :root:not([data-theme="light"]) .logo .dk{display:block}}
+:root[data-theme="dark"] .logo .lt{display:none}
+:root[data-theme="dark"] .logo .dk{display:block}
+.cco nav{display:flex;gap:28px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.cco nav a{position:relative;padding-block:4px}
+.cco nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--cyan);transition:right .25s ease}
+.cco nav a:hover{color:var(--ink)}
+.cco nav a:hover::after{right:0}
+.cco .top .btn{margin-left:4px}
+.cco .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;color:var(--ink)}
+@media(max-width:1000px){.cco nav,.cco .top .btn{display:none}.cco .burger{display:block}}
+
+/* ---------- hero ---------- */
+.cco .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.cco .iso{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 10%,transparent 92%);
+  mask-image:linear-gradient(to bottom,#000 10%,transparent 92%)}
+.cco .hero-in{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;
+  padding-block:94px 86px}
+.cco .hero h1{font-size:clamp(2.5rem,5vw,3.95rem);letter-spacing:-.042em;line-height:1.04;font-weight:700}
+.cco .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cco .hero .sub{margin-top:26px;font-size:1.14rem;color:var(--ink-2);max-width:40ch;line-height:1.62}
+.cco .hero .acts{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.cco .hero .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:26px;padding:6px 13px 6px 7px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.cco .hero .tag b{display:inline-block;padding:3px 8px;border-radius:var(--r-sm);background:var(--grad);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em}
+
+/* esquema do hero */
+.cco .dgm{width:100%;height:auto;display:block;font-family:var(--ff);overflow:visible}
+.cco .dgm .cap{font-size:10.5px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;fill:var(--ink-3)}
+.cco .dgm .box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.cco .dgm .bt{font-size:13px;font-weight:600;letter-spacing:-.01em;fill:var(--ink);text-anchor:middle}
+.cco .dgm .bs{font-size:11px;fill:var(--ink-3);text-anchor:middle}
+.cco .dgm .wire{fill:none;stroke:var(--line);stroke-width:1.1}
+.cco .dgm .wire.hi{stroke:var(--cyan);stroke-width:1.4;opacity:.85}
+.cco .dgm .pin{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.cco .dgm .pin.hi{fill:var(--cyan);stroke:none}
+.cco .dgm .core{fill:url(#cg)}
+.cco .dgm .ct{font-size:15px;font-weight:600;letter-spacing:-.015em;fill:#fff}
+.cco .dgm .cs{font-size:11.5px;fill:rgba(255,255,255,.82)}
+.cco .dgm .ck{font-size:10.5px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;fill:rgba(255,255,255,.62)}
+.cco .dgm .bt.out{fill:var(--accent)}
+@media(max-width:620px){.cco .dgm .bt{font-size:13.6px}.cco .dgm .cap{font-size:12px}.cco .dgm .ct{font-size:16.5px}.cco .dgm .cs{font-size:12.5px}.cco .dgm .ck{font-size:12px}}
+@media(max-width:900px){.cco .hero-in{grid-template-columns:1fr;gap:46px;padding-block:66px 60px}}
+
+/* ---------- faixa de números ---------- */
+.cco .stats{background:linear-gradient(120deg,#0C7F93 0%,#0A3246 56%,#072736 100%);color:#fff;
+  padding-block:60px 56px;position:relative;overflow:hidden}
+.cco .axis{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px;
+  font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.cco .axis b{font-weight:600;color:#6FDFEE}
+.cco .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+.cco .tl::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;
+  background:linear-gradient(90deg,rgba(111,223,238,.9),rgba(111,223,238,.42) 62%,rgba(255,255,255,.14))}
+.cco .tl li{position:relative;padding-top:34px;min-width:0}
+.cco .tl li::before{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;
+  background:#6FDFEE;box-shadow:0 0 0 5px rgba(111,223,238,.17),0 0 16px rgba(111,223,238,.55)}
+.cco .tl .v{font-size:2.7rem;font-weight:700;letter-spacing:-.05em;line-height:1;color:#fff}
+.cco .tl .k{margin-top:10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+@media(max-width:820px){
+  .cco .tl{grid-template-columns:1fr;gap:0;padding-left:30px}
+  .cco .tl::before{left:6px;right:auto;top:6px;bottom:8px;width:1px;height:auto;
+    background:linear-gradient(180deg,rgba(111,223,238,.9),rgba(111,223,238,.42) 62%,rgba(255,255,255,.14))}
+  .cco .tl li{padding-top:0;padding-bottom:30px;padding-left:4px}
+  .cco .tl li::before{left:-30px;top:6px}
+  .cco .tl li:last-child{padding-bottom:0}
+  .cco .tl .v{font-size:2.3rem}
+  .cco .axis{margin-bottom:26px}
+}
+
+/* ---------- seções ---------- */
+.cco section{padding-block:96px;border-bottom:1px solid var(--line-soft)}
+.cco .head{max-width:54ch}
+.cco .head h2{font-size:clamp(1.85rem,3.4vw,2.6rem);margin-top:16px}
+.cco .head p{margin-top:18px;font-size:1.06rem;color:var(--ink-2)}
+@media(max-width:700px){.cco section{padding-block:68px}}
+
+/* gerações */
+.cco .gens{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:54px;border-top:1px solid var(--line)}
+.cco .gen{padding:32px 36px;border-right:1px solid var(--line-soft);position:relative}
+.cco .gen:first-child{padding-left:0}
+.cco .gen:last-child{padding-right:0;border-right:0}
+.cco .gen::before{content:"";position:absolute;top:-1px;left:36px;width:34px;height:2px;background:var(--grad)}
+.cco .gen:first-child::before{left:0}
+.cco .gen .n{font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cco .gen h3{margin-top:12px;font-size:1.14rem}
+.cco .gen p{margin-top:10px;font-size:.95rem;color:var(--ink-2)}
+.cco .gen.cur h3{color:var(--accent)}
+@media(max-width:800px){.cco .gens{grid-template-columns:1fr}.cco .gen{border-right:0;border-bottom:1px solid var(--line-soft);padding:28px 0}.cco .gen::before{left:0}.cco .gen:last-child{border-bottom:0}}
+.cco .after{margin-top:0;padding-top:44px;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:start;position:relative}
+.cco .after::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,#0D94A6 0,#175974 86px,var(--line) 86px,var(--line) 100%)}
+.cco .a-prob{font-size:1.02rem;color:var(--ink-2);max-width:48ch}
+.cco .a-sol{font-size:1.2rem;line-height:1.46;color:var(--ink);font-weight:500;letter-spacing:-.012em}
+.cco .a-mark{display:block;margin-bottom:12px;font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cco .a-sol b{font-weight:600;color:var(--accent)}
+@media(max-width:800px){.cco .after{grid-template-columns:1fr;gap:28px;padding-top:34px}.cco .a-sol{font-size:1.1rem}}
+
+/* módulos */
+.cco .mods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.cco .mod{display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:var(--r);
+  border:1px solid rgba(255,255,255,.11);
+  background:linear-gradient(145deg,#0C7F93 0%,#0A3246 58%,#072736 100%);
+  box-shadow:0 1px 2px rgba(7,34,43,.2),0 18px 40px -26px rgba(0,84,112,.65);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .25s ease}
+.cco .mod:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.26);
+  background:linear-gradient(145deg,#109DB4 0%,#0C3B51 58%,#092E40 100%);
+  box-shadow:0 2px 4px rgba(7,34,43,.24),0 26px 52px -26px rgba(0,84,112,.8)}
+.cco .mod .lk{width:auto;height:21px;max-width:64%}
+.cco .mod p{margin-top:20px;font-size:.9rem;color:rgba(255,255,255,.76);line-height:1.55;flex:1}
+.cco .mod .go{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:12.5px;font-weight:600;
+  color:#6FDFEE;opacity:.55;transform:translateX(-3px);transition:opacity .2s ease,transform .2s ease}
+.cco .mod:hover .go{opacity:1;transform:none}
+.cco .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:1000px){.cco .mods{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:470px){.cco .mods{grid-template-columns:1fr}}
+.cco .eco-head{display:flex;align-items:flex-end;justify-content:space-between;gap:52px;flex-wrap:wrap}
+.cco .eco-head .head{flex:1 1 440px;min-width:0}
+.cco .eco-logo{height:24px;width:auto;flex:none;opacity:.85;margin-bottom:10px}
+@media(max-width:820px){.cco .eco-head{gap:26px}.cco .eco-logo{height:22px;margin-bottom:0}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eco-logo{filter:brightness(0) invert(1) opacity(.86)}}
+:root[data-theme="dark"] .eco-logo{filter:brightness(0) invert(1) opacity(.86)}
+
+/* diferencial */
+.cco .diff{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:50px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.cco .d{padding:30px 32px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.cco .d:nth-child(2n){border-right:0}
+.cco .d:nth-last-child(-n+1){border-bottom:0}
+.cco .d .i{width:30px;height:30px;display:grid;place-items:center;border-radius:var(--r-chip);background:var(--accent-soft);color:var(--accent)}
+.cco .d .i svg{width:16px;height:16px}
+.cco .d h3{margin-top:17px;font-size:1.04rem}
+.cco .d p{margin-top:9px;font-size:.94rem;color:var(--ink-2)}
+@media(max-width:760px){.cco .diff{grid-template-columns:1fr}.cco .d{border-right:0}.cco .d:last-child{border-bottom:0}}
+
+/* infra: faixa escura */
+.cco .deepsec{background:var(--deep);color:var(--on-deep);border-bottom:0;position:relative;overflow:hidden}
+.cco .deepsec .lbl{color:#49C4D5}
+.cco .deepsec h2{color:#fff}
+.cco .deepsec p{color:var(--on-deep-2)}
+.cco .deep-in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.cco .chain{display:flex;flex-direction:column;gap:0;border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.03)}
+.cco .link{display:flex;align-items:center;gap:15px;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.cco .link:last-child{border-bottom:0}
+.cco .link .b{width:30px;height:30px;flex:none;border-radius:var(--r-chip);background:var(--grad);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.cco .link b{font-size:14.5px;font-weight:600;color:#fff;display:block}
+.cco .link small{font-size:12.5px;color:var(--on-deep-2)}
+@media(max-width:860px){.cco .deep-in{grid-template-columns:1fr;gap:40px}}
+
+/* cases */
+.cco .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.cco .case{display:flex;flex-direction:column;padding:28px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .2s ease,transform .2s ease}
+.cco .case:hover{border-color:color-mix(in srgb,var(--cyan) 46%,var(--line));transform:translateY(-3px)}
+.cco .case .v{font-size:2.1rem;font-weight:700;letter-spacing:-.04em;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cco .case h3{margin-top:14px;font-size:1.02rem}
+.cco .case p{margin-top:9px;font-size:.92rem;color:var(--ink-2);flex:1}
+.cco .case .c{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+@media(max-width:860px){.cco .cases{grid-template-columns:1fr}}
+
+/* integrador */
+.cco .cta-band{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;
+  padding:46px 48px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-top:8px}
+.cco .cta-band h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.cco .cta-band p{margin-top:14px;color:var(--ink-2)}
+.cco .cta-band .acts{display:flex;justify-content:flex-end}
+@media(max-width:800px){.cco .cta-band{grid-template-columns:1fr;gap:26px;padding:34px 28px}.cco .cta-band .acts{justify-content:flex-start}}
+
+/* faq */
+.cco .faq{margin-top:46px;border-top:1px solid var(--line)}
+.cco details{border-bottom:1px solid var(--line-soft)}
+.cco summary{display:flex;align-items:center;gap:16px;padding:22px 2px;cursor:pointer;list-style:none;font-size:1.04rem;font-weight:600;letter-spacing:-.018em}
+.cco summary::-webkit-details-marker{display:none}
+.cco summary .pm{margin-left:auto;width:22px;height:22px;flex:none;position:relative}
+.cco summary .pm::before,.cco summary .pm::after{content:"";position:absolute;background:var(--accent);transition:transform .22s ease,opacity .22s ease}
+.cco summary .pm::before{left:0;top:10px;width:22px;height:1.5px}
+.cco summary .pm::after{left:10px;top:0;width:1.5px;height:22px}
+.cco details[open] summary .pm::after{transform:rotate(90deg);opacity:0}
+.cco details p{padding:0 46px 24px 0;color:var(--ink-2);font-size:.97rem;max-width:72ch}
+.cco details:hover summary{color:var(--accent)}
+
+/* rodapé */
+.cco footer{background:linear-gradient(135deg,#0B6E80 0%,#082C3B 42%,#06202B 100%);color:var(--on-deep);padding-block:68px 34px}
+.cco .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cco .f-top img{height:32px;width:auto;margin-bottom:20px}
+.cco .f-top .d{font-size:13.5px;color:rgba(255,255,255,.76);max-width:34ch;padding:0;border:0;line-height:1.6}
+.cco .social{display:flex;gap:10px;margin-top:24px}
+.cco .social a{width:38px;height:38px;display:grid;place-items:center;border-radius:var(--r-chip);
+  border:1px solid rgba(255,255,255,.17);color:rgba(255,255,255,.84);
+  transition:border-color .18s ease,color .18s ease,background .18s ease,transform .18s ease}
+.cco .social a:hover{border-color:#6FDFEE;color:#6FDFEE;background:rgba(111,223,238,.09);transform:translateY(-2px)}
+.cco .social svg{width:17px;height:17px;display:block}
+.cco .f-col h4{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6FDFEE;margin-bottom:16px}
+.cco .f-col a{display:block;font-size:14px;color:rgba(255,255,255,.8);padding-block:6px;transition:color .18s ease}
+.cco .f-col a:hover{color:#fff}
+.cco .f-bot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding-top:26px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.cco .f-bot .sp{margin-left:auto}
+@media(max-width:860px){.cco .f-top{grid-template-columns:1fr 1fr;gap:34px}}
+@media(max-width:470px){.cco .f-top{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){.cco,.cco *{animation:none!important;transition:none!important}}
+</style><div style="background:#fff;color:#111;font:16px Georgia,serif;padding:18px 24px;border-bottom:3px solid #c00"><h1 style="margin:0;font-size:22px">Cabeçalho do tema WordPress</h1><p style="margin:4px 0 0">Parágrafo do tema. <a href="#">Um link do tema.</a></p><section style="margin-top:10px;background:#eee;padding:10px">Uma &lt;section&gt; do tema.</section></div><div class="cco"><header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#" aria-label="CCONet Sistemas, página inicial">
+      <img class="lt" src="img/cconet.png" alt="CCONet Sistemas" width="760" height="183">
+      <img class="dk" src="img/cconet-branco.png" alt="CCONet Sistemas" width="760" height="183">
+    </a>
+    <nav>
+      <a href="#ecossistema">Ecossistema</a>
+      <a href="#empresa">A CCONet</a>
+      <a href="#cases">Cases</a>
+      <a href="#integrador">Integrador</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-1" href="#contato">Agendar demonstração</a>
+    <button class="burger" aria-label="Abrir menu">
+      <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="iso" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="iso" width="104" height="60" patternUnits="userSpaceOnUse">
+        <path d="M0 30 L52 0 L104 30 L52 60 Z" fill="none" stroke="var(--cyan)" stroke-width="1" opacity=".16"/>
+        <path d="M52 0 L52 60" stroke="var(--petrol)" stroke-width="1" opacity=".08"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#iso)"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag"><b>HUB4 CITIES</b> Plataforma integrada para cidades</span>
+      <h1>Uma plataforma.<br>Um login.<br><em>Um dado.</em></h1>
+      <p class="sub">Segurança, mobilidade, educação e defesa civil operando sobre a mesma base. O que a câmera detecta, o despacho recebe. O que o agente registra em campo, o relatório do mês já contém.</p>
+      <div class="acts">
+        <a class="btn btn-1" href="#contato">Agendar demonstração
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-2" href="#ecossistema">Conhecer o ecossistema</a>
+      </div>
+    </div>
+
+    <div class="panel-wrap" aria-label="Esquema: todas as fontes da cidade gravam na mesma base de dados">
+    <svg class="dgm" viewBox="0 0 560 338" role="img">
+      <title>Todas as fontes da cidade gravam na mesma base; todos os módulos leem dela.</title>
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D94A6"/><stop offset="1" stop-color="#175974"/></linearGradient></defs>
+      <text class="cap" x="0" y="9">O que a cidade capta</text>
+      <rect class="box" x="4" y="22" width="124" height="34" rx="10"/>
+      <text class="bt" x="66" y="44">Câmera</text>
+      <rect class="box" x="140" y="22" width="124" height="34" rx="10"/>
+      <text class="bt" x="202" y="44">Leitura de placas</text>
+      <rect class="box" x="276" y="22" width="124" height="34" rx="10"/>
+      <text class="bt" x="338" y="44">Botão SOS</text>
+      <rect class="box" x="412" y="22" width="124" height="34" rx="10"/>
+      <text class="bt" x="474" y="44">Agente em campo</text>
+      <path class="wire" d="M66 56 V80 Q66 90 76 90 H464 Q474 90 474 80 V56"/>
+      <path class="wire" d="M202 56 V90"/>
+      <path class="wire" d="M338 56 V90"/>
+      <path class="wire" d="M280 90 V124"/>
+      <circle class="pin" cx="202" cy="90" r="3"/>
+      <circle class="pin" cx="338" cy="90" r="3"/>
+      <circle class="pin hi" cx="280" cy="90" r="3.5"/>
+      <rect class="core" x="0" y="124" width="560" height="86" rx="10"/>
+      <text class="ck" x="24" y="153">Base única</text>
+      <text class="ct" x="24" y="177">Um banco relacional e georreferenciado</text>
+      <text class="cs" x="24" y="196">Um cadastro, um login, um histórico para os oito módulos.</text>
+      <path class="wire hi" d="M280 210 V244"/>
+      <path class="wire hi" d="M90 278 V254 Q90 244 100 244 H460 Q470 244 470 254 V278"/>
+      <path class="wire hi" d="M280 244 V278"/>
+      <circle class="pin hi" cx="280" cy="244" r="3.5"/>
+      <rect class="box" x="6" y="278" width="168" height="34" rx="10"/>
+      <text class="bt out" x="90" y="300">Despacho</text>
+      <rect class="box" x="196" y="278" width="168" height="34" rx="10"/>
+      <text class="bt out" x="280" y="300">Relatório do mês</text>
+      <rect class="box" x="386" y="278" width="168" height="34" rx="10"/>
+      <text class="bt out" x="470" y="300">Painel do gestor</text>
+      <text class="cap" x="560" y="333" text-anchor="end">O que a operação devolve</text>
+    </svg>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="axis"><span><b>1993</b> &nbsp;fundação</span><span>hoje&nbsp; <b>2026</b></span></div>
+    <ol class="tl">
+      <li><div class="v num">33</div><div class="k">anos de mercado,<br>desde 1993</div></li>
+      <li><div class="v num">7</div><div class="k">estados com<br>operação ativa</div></li>
+      <li><div class="v num">+30</div><div class="k">municípios<br>atendidos</div></li>
+      <li><div class="v num">+5 mi</div><div class="k">de cidadãos<br>beneficiados</div></li>
+    </ol>
+  </div>
+</div>
+
+<section id="empresa">
+  <div class="wrap">
+    <div class="head">
+      <span class="lbl">O problema</span>
+      <h2>Cada avanço chegou em caixa separada</h2>
+      <p>A segurança pública municipal evoluiu em três gerações. Nenhuma delas foi construída para conversar com a anterior.</p>
+    </div>
+
+    <div class="gens">
+      <div class="gen">
+        <div class="n">01</div>
+        <h3>Videomonitoramento clássico</h3>
+        <p>Câmera mais olho humano. Reativo por natureza, não escala, e tudo depende do operador perceber a tempo.</p>
+      </div>
+      <div class="gen cur">
+        <div class="n">02</div>
+        <h3>Cercamento eletrônico</h3>
+        <p>Leitura automática de placas e alerta instantâneo. Foi aqui que a CCONet se tornou referência nacional.</p>
+      </div>
+      <div class="gen">
+        <div class="n">03</div>
+        <h3>Câmeras com IA embarcada</h3>
+        <p>Analítico em tempo real na borda: reconhecimento facial, detecção de objeto e de comportamento suspeito.</p>
+      </div>
+    </div>
+
+    <div class="after">
+      <p class="a-prob">Cada geração trouxe um avanço real. E cada uma chegou em caixa separada, sem conversar com as outras. Dado fragmentado, resposta lenta, e um operador decidindo no susto entre quatro telas.</p>
+      <p class="a-sol"><span class="a-mark">A virada</span>O HUB4 Cities resolve isso pela base: <b>um único banco de dados</b> relacional e georreferenciado sustenta todos os módulos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ecossistema">
+  <div class="wrap">
+    <div class="eco-head">
+      <div class="head">
+        <span class="lbl">Ecossistema</span>
+        <h2>Oito módulos, uma plataforma</h2>
+        <p>Cada componente resolve um problema próprio e se potencializa ao operar junto dos demais, sobre a mesma base de dados.</p>
+      </div>
+      <img class="eco-logo" src="img/hub4-cities.png" alt="HUB4 Cities" width="620" height="52">
+    </div>
+
+    <div class="mods">
+      <a class="mod" href="#"><img class="lk" src="img/lk-command.png" alt="HUB4 Command" width="440" height="140"><h3 class="vh">HUB4 Command</h3><p>A central que unifica os alertas de todas as fontes, classificados por severidade.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-vms.png" alt="HUB4 VMS" width="440" height="140"><h3 class="vh">HUB4 VMS</h3><p>Videomonitoramento com as câmeras que a cidade já tem, via padrão aberto ONVIF.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-mobility.png" alt="HUB4 Mobility" width="440" height="140"><h3 class="vh">HUB4 Mobility</h3><p>Leitura de placas, detecção de clonagem e inteligência de tráfego urbano.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-face.png" alt="HUB4 Face" width="440" height="140"><h3 class="vh">HUB4 Face</h3><p>Reconhecimento facial em tempo real, com consulta automática ao BNMP.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-campus.png" alt="HUB4 Campus" width="440" height="140"><h3 class="vh">HUB4 Campus</h3><p>Segurança, acesso e comunicação em escolas e instituições de ensino superior.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-security.png" alt="HUB4 Security" width="440" height="140"><h3 class="vh">HUB4 Security</h3><p>A operação diária da guarda: despacho, viaturas, escalas e almoxarifado.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-defense.png" alt="HUB4 Defense" width="440" height="140"><h3 class="vh">HUB4 Defense</h3><p>Sensores, índice de risco e hierarquia de áreas e pessoas vulneráveis.</p><span class="go">Ver módulo →</span></a>
+      <a class="mod" href="#"><img class="lk" src="img/lk-ia.png" alt="HUB4 Insight IA" width="440" height="140"><h3 class="vh">HUB4 Insight IA</h3><p>A camada de inteligência que atravessa todos os outros módulos.</p><span class="go">Ver módulo →</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="lbl">Diferencial</span>
+      <h2>O que muda quando a plataforma é uma só</h2>
+    </div>
+    <div class="diff">
+      <div class="d">
+        <div class="i"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        <h3>Um login, um dado</h3>
+        <p>Sem sistemas separados para vídeo, placas, despacho e IA, cada um com sua senha e sua versão da verdade.</p>
+      </div>
+      <div class="d">
+        <div class="i"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l5.6 3v4c0 3.2-2.3 5.6-5.6 6.6C4.7 14.1 2.4 11.7 2.4 8.5v-4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <h3>IA em cada módulo</h3>
+        <p>Placa, clone, face, fluxo e previsão. Inteligência integrada à operação, não um recurso isolado à parte.</p>
+      </div>
+      <div class="d">
+        <div class="i"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 8h12.8M8 1.6c1.7 1.9 2.6 4 2.6 6.4S9.7 12.5 8 14.4C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.6z" stroke="currentColor" stroke-width="1.3"/></svg></div>
+        <h3>Desenhado para o Brasil</h3>
+        <p>Auto de resistência, cautela de munição, termo de entrega de menor. Não é ferramenta importada e traduzida.</p>
+      </div>
+      <div class="d">
+        <div class="i"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v6l4 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        <h3>Proativo</h3>
+        <p>A cidade avisa antes de o problema escalar, em vez de só responder depois que o chamado entrou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deepsec">
+  <div class="wrap deep-in">
+    <div>
+      <span class="lbl">Software e infraestrutura</span>
+      <h2 style="margin-top:16px;font-size:clamp(1.85rem,3.4vw,2.6rem)">Do poste ao painel</h2>
+      <p style="margin-top:18px;font-size:1.06rem">A CCONet desenvolve a plataforma. Junto com a integradora do grupo, entrega também a infraestrutura que a sustenta: câmeras, postes, conectividade e a estrutura física do centro de controle.</p>
+      <p style="margin-top:14px">Para o município, um interlocutor só. Quando a câmera do cruzamento para de responder, não há discussão sobre de quem é a responsabilidade.</p>
+      <div class="acts" style="margin-top:32px"><a class="btn btn-ghost" href="#contato">Falar com um especialista</a></div>
+    </div>
+    <div class="chain">
+      <div class="link"><i class="b">1</i><div><b>Projeto</b><small>Levantamento de campo e definição dos pontos</small></div></div>
+      <div class="link"><i class="b">2</i><div><b>Infraestrutura</b><small>Poste, energia, aterramento e conectividade</small></div></div>
+      <div class="link"><i class="b">3</i><div><b>Equipamentos</b><small>Câmeras, leitoras e sensores já integrados</small></div></div>
+      <div class="link"><i class="b">4</i><div><b>Centro de controle</b><small>A sala de operação, do mobiliário ao videowall</small></div></div>
+      <div class="link"><i class="b">5</i><div><b>Plataforma</b><small>HUB4 Cities rodando sobre a estrutura entregue</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="head">
+      <span class="lbl">Resultado</span>
+      <h2>O que mudou nas cidades que operam com a CCONet</h2>
+      <p>Não é demonstração de produto. É ocorrência resolvida, tempo medido e caso que chegou ao fim.</p>
+    </div>
+    <div class="cases">
+      <a class="case" href="#">
+        <div class="v num">2</div>
+        <h3>Cidades enxergando juntas</h3>
+        <p>Detecção de clonagem veicular com duas guardas municipais operando com as bases integradas. Uma identificação que nenhuma das cidades faria sozinha.</p>
+        <div class="c">Pinhais × Toledo</div>
+      </a>
+      <a class="case" href="#">
+        <div class="v num">1</div>
+        <h3>Golpista identificado</h3>
+        <p>Videomonitoramento integrado ao despacho levou à identificação do autor e ao encerramento do caso.</p>
+        <div class="c">Ponta Grossa</div>
+      </a>
+      <a class="case" href="#">
+        <div class="v num">24h</div>
+        <h3>Proteção à mulher</h3>
+        <p>Botão SOS e acompanhamento de medidas protetivas com sinalização em tempo real à central.</p>
+        <div class="c">Toledo</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="integrador">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <span class="lbl">Rede de integradores</span>
+        <h2 style="margin-top:14px">Leve a plataforma para os municípios da sua região</h2>
+        <p>Você conhece as prefeituras do seu estado. Nós temos três décadas de produto rodando em operação real.</p>
+      </div>
+      <div class="acts"><a class="btn btn-1" href="#">Quero ser integrador
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="head">
+      <span class="lbl">Perguntas frequentes</span>
+      <h2>O que o gestor pergunta antes da reunião</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>A plataforma funciona com as câmeras que o município já tem?<i class="pm"></i></summary>
+        <p>Sim. O HUB4 VMS suporta o padrão aberto ONVIF e os protocolos das principais fabricantes, o que protege o investimento já feito. Trocar câmera só entra em discussão quando o equipamento não suporta a análise pretendida.</p>
+      </details>
+      <details>
+        <summary>E quando a viatura perde sinal de internet?<i class="pm"></i></summary>
+        <p>O aplicativo do agente opera online e offline. Os registros feitos sem sinal ficam no dispositivo e sobem sozinhos quando a conexão volta, sem retrabalho e sem perda de ocorrência.</p>
+      </details>
+      <details>
+        <summary>Como fica a conformidade com a LGPD?<i class="pm"></i></summary>
+        <p>A governança é nativa: trilha de auditoria imutável, mascaramento de dados sensíveis, controle de acesso por papel e retenção configurável por cliente e por câmera. Reconhecimento facial e imagem seguem regra específica de retenção e registro de acesso.</p>
+      </details>
+      <details>
+        <summary>Dá para contratar só um módulo?<i class="pm"></i></summary>
+        <p>Dá. A maioria dos municípios começa por despacho ou videomonitoramento e agrega conforme a operação amadurece. Como tudo roda sobre a mesma base, o módulo seguinte entra sem migração de dados.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <img src="img/cconet-branco.png" alt="CCONet Sistemas" width="760" height="183">
+        <p class="d">Três décadas desenvolvendo a tecnologia da segurança pública municipal. Plataforma e infraestrutura, em um contrato só.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/sistemaCCOnet/" target="_blank" rel="noopener" aria-label="CCONet no Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.1 26.1 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/cconet_br/" target="_blank" rel="noopener" aria-label="CCONet no Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCQ_cRFdcOA7wc_rFr56j5Ig" target="_blank" rel="noopener" aria-label="CCONet no YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Ecossistema</h4>
+        <a href="#">HUB4 Command</a><a href="#">HUB4 VMS</a><a href="#">HUB4 Mobility</a><a href="#">HUB4 Face</a><a href="#">HUB4 Campus</a>
+      </div>
+      <div class="f-col">
+        <h4>Empresa</h4>
+        <a href="#">A CCONet</a><a href="#">Cases e municípios</a><a href="#">Seja integrador</a><a href="#">Blog</a>
+      </div>
+      <div class="f-col">
+        <h4>Contato</h4>
+        <a href="#">R. Terra Rica, 449<br>Emiliano Perneta · Pinhais/PR</a>
+        <a href="#">(41) 93618-1641</a>
+        <a href="#">comercial@cconet.com.br</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 CCONet Sistemas. Todos os direitos reservados.</span>
+      <span class="sp"><a href="#">Política de privacidade</a></span>
+      <span><a href="#">Termos de uso</a></span>
+    </div>
+  </div>
+</footer>
+</div><div style="background:#fff;color:#111;font:16px Georgia,serif;padding:18px 24px;border-bottom:3px solid #c00"><h1 style="margin:0;font-size:22px">Rodapé do tema WordPress</h1><p style="margin:4px 0 0">Parágrafo do tema. <a href="#">Um link do tema.</a></p><section style="margin-top:10px;background:#eee;padding:10px">Uma &lt;section&gt; do tema.</section></div>

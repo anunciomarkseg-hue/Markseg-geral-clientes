@@ -1,0 +1,4 @@
+# A base de contatos nao entra no versionamento.
+# Sao 38 nomes e e-mails de terceiros: o arquivo foi entregue direto no chat
+# e deve ficar no Drive do cliente ou no proprio RD Station, nao no historico do git.
+base-contatos-rd-station.csv

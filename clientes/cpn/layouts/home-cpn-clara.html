@@ -1,0 +1,516 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CPN Tecnologia</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CPN Tecnologia · versão clara (23/11/2026).
+   O cliente não quer fundo escuro. Para não ficar parecido com a CCONet (cinza-azulado frio,
+   Inter, cantos de 10px, degradê), o claro aqui é papel quente de prancha técnica, com grade
+   de desenho no topo, Archivo + IBM Plex Mono, cantos vivos e o teal da logo como acento.
+   Contraste conferido: texto pequeno sempre acima de 4,5:1, traços do desenho acima de 3:1. */
+:root{
+  --paper-0:#FBF9F5; --paper:#F4F1EB; --paper-2:#EAE6DE; --paper-3:#DFDAD0;
+  --navy:#0B3B55;
+  --accent:#59B2C0; --accent-hi:#79CAD6; --accent-ink:#1F5F6C; --accent-line:#25808F;
+  --ink:#0B1C26; --ink-2:#4B5A64; --ink-3:#535F67;
+  --line:rgba(11,28,38,.16); --grid:rgba(11,28,38,.065);
+  --zebra:rgba(11,28,38,.035); --zebra-2:rgba(11,28,38,.065);
+  --ff:"Archivo",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --col:1240px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff);font-size:16px;line-height:1.62;
+  font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 56px,var(--col));margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 36px)}}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em;font-variation-settings:"wdth" 108}
+.mono{font-family:var(--fm)}
+.lbl{display:inline-block;font-family:var(--fm);font-size:11px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent-ink)}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--fm);font-size:12.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;padding:16px 26px;border:1.5px solid transparent;cursor:pointer;
+  transition:background .16s linear,color .16s linear,border-color .16s linear}
+.btn-1{background:var(--accent);color:#042330;border-color:var(--accent)}
+.btn-1:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn-2{background:none;color:var(--ink);border-color:rgba(11,28,38,.28)}
+.btn-2:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.btn svg{width:15px;height:15px;flex:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+
+/* ---------- cabeçalho ---------- */
+header{position:sticky;top:0;z-index:40;background:var(--paper-0)}
+header::before{content:"";display:block;height:3px;background:var(--accent)}
+.hd{display:flex;align-items:center;gap:40px;padding-block:17px}
+.hd .lg{height:30px;width:auto}
+nav{display:flex;gap:30px;margin-left:auto;font-family:var(--fm);font-size:12px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+nav a{padding-block:4px;border-bottom:1.5px solid transparent;transition:color .16s linear,border-color .16s linear}
+nav a:hover{color:var(--ink);border-color:var(--accent)}
+.hd .btn{padding:12px 18px;font-size:11.5px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);padding:10px 12px;color:var(--ink)}
+@media(max-width:1060px){nav,.hd .btn{display:none}.burger{display:block}}
+
+/* ---------- hero: papel com grade de prancha ---------- */
+.hero{position:relative;overflow:hidden;background:var(--paper)}
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:78px 78px;
+  -webkit-mask-image:radial-gradient(130% 95% at 72% 18%,#000 25%,transparent 78%);
+  mask-image:radial-gradient(130% 95% at 72% 18%,#000 25%,transparent 78%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  padding-block:88px 92px}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.35rem);font-weight:800;margin-block:26px 0;
+  font-variation-settings:"wdth" 112;letter-spacing:-.034em}
+.hero h1 b{color:var(--accent-ink);font-weight:800;
+  background:linear-gradient(transparent 66%,rgba(89,178,192,.34) 66%,rgba(89,178,192,.34) 92%,transparent 92%)}
+.hero .sub{margin-top:26px;font-size:1.08rem;color:var(--ink-2);max-width:50ch}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+@media(max-width:980px){.hero-in{grid-template-columns:1fr;gap:54px;padding-block:68px 76px}}
+
+/* desenho técnico, em tinta sobre o papel */
+.dw{width:100%;max-width:430px;height:auto;display:block;margin-left:auto;font-family:var(--fm)}
+@media(max-width:980px){.dw{margin-inline:auto}}
+.dw .st{font-size:9px;letter-spacing:.17em;fill:var(--ink-3)}
+.dw .lb{font-size:10.5px;font-weight:600;letter-spacing:.11em;fill:var(--ink)}
+.dw .lb2{font-size:9.5px;letter-spacing:.03em;fill:var(--ink-3)}
+.dw .steel{fill:none;stroke:var(--navy);stroke-width:1.4}
+.dw .steel-f{fill:var(--paper-2);stroke:var(--navy);stroke-width:1.4}
+.dw .amb{fill:none;stroke:var(--accent-line);stroke-width:1.6}
+.dw .amb-f{fill:var(--accent-line);stroke:none}
+.dw .dim{fill:none;stroke:var(--ink-3);stroke-width:.9;stroke-dasharray:5 4}
+.dw .lead{fill:none;stroke:var(--ink-3);stroke-width:.9}
+.dw .hatch{stroke:var(--ink-3);stroke-width:.9;opacity:.45}
+.dw .gnd{stroke:var(--ink-2);stroke-width:1.6}
+
+/* ---------- faixas: dois tons de papel alternados ---------- */
+.tone-1{background:var(--paper);color:var(--ink)}
+.tone-2{background:var(--paper-2);color:var(--ink)}
+section{padding-block:104px}
+@media(max-width:700px){section{padding-block:72px}}
+.sec-h{display:grid;grid-template-columns:168px 1fr;gap:40px;align-items:start}
+.sec-h h2{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:700;max-width:19ch}
+.sec-n .num{display:block;font-size:2.5rem;font-weight:800;line-height:.86;letter-spacing:-.05em;
+  font-variation-settings:"wdth" 118;color:var(--accent-ink)}
+.sec-n .t{display:block;margin-top:13px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-3)}
+.intro{margin-top:22px;font-size:1.06rem;color:var(--ink-2)}
+@media(max-width:820px){.sec-h{grid-template-columns:1fr;gap:22px}.sec-n{display:inline-block}}
+
+/* declaração de escala */
+.stmt{padding-block:92px}
+.stmt p{font-size:clamp(1.42rem,2.9vw,2.2rem);line-height:1.34;letter-spacing:-.022em;
+  max-width:31ch;font-weight:400;color:var(--ink)}
+.stmt p b{font-weight:800;font-variation-settings:"wdth" 116;color:var(--accent-ink);letter-spacing:-.035em}
+.stmt .src{display:inline-block;margin-top:32px;font-family:var(--fm);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ficha de chamado (sobre o papel mais escuro, a ficha fica no papel claro) */
+.tick{margin-top:52px;border:1px solid var(--line);background:var(--paper-0);font-family:var(--fm)}
+.tick-h{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:15px 24px;
+  border-bottom:1px solid var(--line);background:var(--paper);font-size:11px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-2)}
+.tick-h b{color:var(--ink);font-weight:600}
+.tick-b{padding:8px 0}
+.tick-b .ln{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:14px 24px;
+  font-size:13.5px;align-items:baseline}
+.tick-b .ln:nth-child(odd){background:var(--zebra)}
+.tick-b .who{color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.tick-b .say{color:var(--ink)}
+.tick-f{display:flex;flex-wrap:wrap;gap:10px 34px;padding:16px 24px;border-top:1px solid var(--line);
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.tick-f b{color:var(--accent-ink);font-weight:600}
+@media(max-width:620px){.tick-b .ln{grid-template-columns:1fr;gap:5px}}
+.after-p{margin-top:38px;font-size:1.22rem;font-weight:600;letter-spacing:-.018em;max-width:40ch;line-height:1.38}
+
+/* ---------- escopo: linhas numeradas ---------- */
+.scope{margin-top:58px}
+.row{display:grid;grid-template-columns:76px 1fr;align-items:start;gap:0;
+  position:relative;transition:background .18s linear}
+.row:nth-child(odd){background:var(--zebra)}
+.row::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;background:var(--accent);
+  transform:scaleY(0);transform-origin:top;transition:transform .22s ease}
+.row:hover{background:var(--zebra-2)}
+.row:hover::before{transform:scaleY(1)}
+.row .nm{font-family:var(--fm);font-size:12px;letter-spacing:.1em;color:var(--ink-3);padding:30px 0 0 18px}
+.row:hover .nm{color:var(--accent-ink)}
+.row .bd{display:grid;grid-template-columns:270px 1fr auto;gap:34px;align-items:baseline;padding:26px 20px 28px 0}
+.row h3{font-size:1.32rem;font-weight:700;font-variation-settings:"wdth" 110}
+.row p{font-size:.97rem;color:var(--ink-2)}
+.row .go{font-family:var(--fm);font-size:16px;color:var(--ink-3);transform:translateX(-6px);opacity:0;
+  transition:opacity .2s ease,transform .2s ease;align-self:center}
+.row:hover .go{opacity:1;transform:none;color:var(--accent-ink)}
+@media(max-width:860px){.row{grid-template-columns:56px 1fr}.row .nm{padding:26px 0 0 6px}
+  .row .bd{grid-template-columns:1fr;gap:9px;padding:22px 0 24px}.row .go{display:none}}
+.scope-note{margin-top:26px;font-family:var(--fm);font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- grupo ---------- */
+.duo{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.duo>div{padding:44px 40px;background:var(--paper-2)}
+.duo .who{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink)}
+.duo h3{margin-top:18px;font-size:1.5rem;font-weight:700}
+.duo p{margin-top:14px;font-size:.98rem;color:var(--ink-2)}
+.duo .mk{margin-top:26px;font-family:var(--fm);font-size:11.5px;letter-spacing:.09em;color:var(--ink-3)}
+.duo .out{display:inline-flex;align-items:center;gap:9px;margin-top:24px;font-family:var(--fm);font-size:12px;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);
+  border-bottom:1.5px solid var(--accent);padding-bottom:4px}
+.duo-f{margin-top:4px;padding:30px 40px;background:var(--paper-2);font-size:1.02rem;color:var(--ink-2)}
+@media(max-width:800px){.duo{grid-template-columns:1fr}.duo>div,.duo-f{padding:32px 24px}}
+
+/* ---------- parceiros ---------- */
+.part{margin-top:44px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.part div{aspect-ratio:16/8;display:grid;place-items:center;font-family:var(--fm);font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);background:var(--paper-2)}
+@media(max-width:880px){.part{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:440px){.part{grid-template-columns:repeat(2,1fr)}}
+.chip{display:inline-flex;align-items:center;gap:7px;margin-top:22px;padding:8px 13px;
+  font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 17%,var(--paper))}
+.chip::before{content:"";width:6px;height:6px;background:var(--accent-ink)}
+
+/* ---------- faq ---------- */
+.faq{margin-top:54px;display:grid;gap:4px}
+details{background:var(--paper);transition:background .18s linear}
+details:hover,details[open]{background:var(--paper-0)}
+summary{display:flex;align-items:center;gap:22px;padding:27px 26px;cursor:pointer;list-style:none;
+  font-size:1.12rem;font-weight:600;letter-spacing:-.012em}
+summary::-webkit-details-marker{display:none}
+summary .qn{font-family:var(--fm);font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);flex:none}
+summary .pm{margin-left:auto;font-family:var(--fm);font-size:19px;color:var(--accent-ink);flex:none;line-height:1}
+summary .pm::before{content:"+"}
+details[open] summary .pm{color:var(--ink-3)}
+details[open] summary .pm::before{content:"\2212"}
+.ans{padding:0 26px 30px 98px;font-size:1rem;color:var(--ink-2);max-width:72ch}
+@media(max-width:620px){.ans{padding:0 20px 26px}summary{gap:14px;padding:22px 20px;font-size:1.02rem}}
+.pend{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;padding:6px 11px;
+  background:color-mix(in srgb,var(--accent) 18%,var(--paper));font-family:var(--fm);font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pend::before{content:"";width:5px;height:5px;background:var(--accent-ink)}
+
+/* ---------- cta final: faixa no teal da marca ---------- */
+.cta{background:var(--accent);color:#042330;padding-block:72px}
+.cta-in{display:flex;align-items:center;justify-content:space-between;gap:44px;flex-wrap:wrap}
+.cta h2{font-size:clamp(1.7rem,3.3vw,2.5rem);font-weight:800;font-variation-settings:"wdth" 112;max-width:22ch;
+  letter-spacing:-.03em}
+.cta p{margin-top:14px;font-size:1.03rem;max-width:44ch;color:#11404E}
+.cta .btn{background:#042330;color:var(--accent);border-color:#042330}
+.cta .btn:hover{background:#0A3747;border-color:#0A3747}
+
+/* ---------- rodapé: papel mais fundo, sem faixa escura ---------- */
+footer{background:var(--paper-3);padding-block:70px 30px}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:50px}
+.ft .lg{height:30px;width:auto;margin-bottom:22px}
+.ft p{font-size:.93rem;color:var(--ink-2);max-width:34ch}
+.ft h4{font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:17px}
+.ft ul{list-style:none;display:grid;gap:11px;font-size:.93rem;color:var(--ink-2)}
+.ft ul a:hover{color:var(--accent-ink)}
+.ft .addr{font-size:.93rem;color:var(--ink-2);line-height:1.75}
+.ft .addr b{display:block;color:var(--ink);font-weight:600}
+.ft .chip{background:color-mix(in srgb,var(--accent) 17%,var(--paper-3))}
+.ft-b{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:72px;
+  font-family:var(--fm);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3)}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:560px){.ft{grid-template-columns:1fr}}
+</style>
+
+<header>
+  <div class="wrap hd">
+    <a href="#"><img class="lg" src="img/cpn.png" alt="CPN Tecnologia"></a>
+    <nav>
+      <a href="#infra">Infraestrutura</a>
+      <a href="#execucao">Projeto e execução</a>
+      <a href="#grupo">O grupo</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-1" href="#contato">Falar com a engenharia</a>
+    <button class="burger" aria-label="Abrir menu">
+      <svg viewBox="0 0 18 14" width="18" height="14" fill="none" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="lbl">Integradora de infraestrutura · Pinhais/PR · desde 1993</span>
+      <h1>A tecnologia da cidade começa no <b>poste</b></h1>
+      <p class="sub">Desde 1993 projetando, instalando e mantendo a infraestrutura que sustenta a operação de segurança pública: energia, conectividade, estrutura física e os equipamentos em campo.</p>
+      <div class="acts">
+        <a class="btn btn-1" href="#contato">Falar com a engenharia
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+        </a>
+        <a class="btn btn-2" href="#infra">Ver como executamos</a>
+      </div>
+    </div>
+
+    <svg class="dw" viewBox="0 0 460 600" role="img" aria-label="Desenho de elevação de um ponto de monitoramento: poste, câmera, leitora de placas, caixa de energia, fundação e aterramento">
+      <title>Elevação de um ponto de monitoramento</title>
+      <text class="st" x="0" y="12">ELEVAÇÃO · PONTO DE MONITORAMENTO</text>
+      <text class="st" x="0" y="26">S/ ESCALA</text>
+
+      <!-- cota -->
+      <path class="dim" d="M52 70 V470"/>
+      <path class="lead" d="M46 70 H58 M46 470 H58"/>
+      <text class="lb2" x="44" y="275" transform="rotate(-90 44 275)" text-anchor="middle">ALTURA DE PROJETO</text>
+
+      <!-- poste -->
+      <path class="steel-f" d="M144 72 L156 72 L159 470 L141 470 Z"/>
+      <!-- mastro de antena -->
+      <path class="steel" d="M150 72 V40"/>
+      <path class="amb" d="M158 44 a12 12 0 0 1 0 16 M166 38 a20 20 0 0 1 0 28"/>
+      <circle class="amb-f" cx="150" cy="38" r="3"/>
+
+      <!-- braço + câmera -->
+      <path class="steel" d="M156 110 H196"/>
+      <path class="steel-f" d="M196 101 H222 V121 H196 Z"/>
+      <path class="amb" d="M222 106 L234 101 V121 L222 116"/>
+      <!-- braço + leitora de placas -->
+      <path class="steel" d="M156 166 H186"/>
+      <path class="steel-f" d="M186 158 H206 V175 H186 Z"/>
+      <path class="amb" d="M206 162 L216 158 V175 L206 171"/>
+
+      <!-- caixa -->
+      <path class="steel-f" d="M158 292 H212 V346 H158 Z"/>
+      <path class="steel" d="M158 304 H212"/>
+      <path class="amb" d="M196 318 h8 M196 328 h8"/>
+
+      <!-- solo -->
+      <path class="gnd" d="M34 470 H400"/>
+      <g class="hatch">
+        <path d="M38 486 L54 470 M58 486 L74 470 M78 486 L94 470 M98 486 L114 470 M118 486 L134 470 M138 486 L154 470 M158 486 L174 470 M178 486 L194 470 M198 486 L214 470 M218 486 L234 470 M238 486 L254 470 M258 486 L274 470 M278 486 L294 470 M298 486 L314 470 M318 486 L334 470 M338 486 L354 470 M358 486 L374 470 M378 486 L394 470"/>
+      </g>
+      <!-- fundação -->
+      <path class="dim" d="M126 470 H174 V526 H126 Z"/>
+      <!-- aterramento -->
+      <path class="amb" d="M150 526 V556"/>
+      <path class="amb" d="M138 556 H162 M142 563 H158 M146 570 H154"/>
+
+      <!-- chamadas -->
+      <path class="lead" d="M170 42 H268"/><circle class="amb-f" cx="170" cy="42" r="2.5"/>
+      <text class="lb" x="278" y="39">CONECTIVIDADE</text>
+      <text class="lb2" x="278" y="54">link até o centro de controle</text>
+
+      <path class="lead" d="M236 111 H268"/><circle class="amb-f" cx="236" cy="111" r="2.5"/>
+      <text class="lb" x="278" y="108">CÂMERA E LEITORA</text>
+      <text class="lb2" x="278" y="123">instaladas e configuradas</text>
+
+      <path class="lead" d="M214 318 H268"/><circle class="amb-f" cx="214" cy="318" r="2.5"/>
+      <text class="lb" x="278" y="315">ENERGIA E PROTEÇÃO</text>
+      <text class="lb2" x="278" y="330">caixa, alimentação, surto</text>
+
+      <path class="lead" d="M176 498 H268"/><circle class="amb-f" cx="176" cy="498" r="2.5"/>
+      <text class="lb" x="278" y="495">FUNDAÇÃO E ATERRAMENTO</text>
+      <text class="lb2" x="278" y="510">o que mantém o ponto de pé</text>
+
+      <g transform="translate(276,534)">
+        <path class="lead" d="M0 0 H184 V44 H0 Z"/>
+        <path class="lead" d="M0 21 H184 M100 21 V44"/>
+        <text class="st" x="9" y="14">CPN TECNOLOGIA</text>
+        <text class="st" x="9" y="36">PINHAIS / PR</text>
+        <text class="st" x="109" y="36">DESDE 1993</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+
+<section class="tone-2">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="sec-n"><span class="num">02</span><span class="t">O problema</span></div>
+      <div>
+        <h2>O projeto trava onde ninguém quer assumir</h2>
+        <p class="intro" style="max-width:60ch">O município compra o software de um fornecedor, a câmera de outro, a instalação de um terceiro e o link de um quarto. Quando a câmera do cruzamento para de responder, começa a discussão.</p>
+      </div>
+    </div>
+
+    <div class="tick">
+      <div class="tick-h">
+        <span>Chamado <b>0417</b></span>
+        <span>Câmera do cruzamento não responde</span>
+        <span>Aberto há <b>6 dias</b></span>
+      </div>
+      <div class="tick-b">
+        <div class="ln"><div class="who">Fornecedor do software</div><div class="say">“O sistema está no ar. Deve ser a rede.”</div></div>
+        <div class="ln"><div class="who">Fornecedor do link</div><div class="say">“O link responde. Deve ser o equipamento.”</div></div>
+        <div class="ln"><div class="who">Fornecedor da câmera</div><div class="say">“O equipamento saiu testado. Deve ser a instalação.”</div></div>
+        <div class="ln"><div class="who">Instalador</div><div class="say">“Instalamos conforme o projeto. Deve ser o software.”</div></div>
+      </div>
+      <div class="tick-f">
+        <span>Status: <b>ponto cego</b></span>
+        <span>Responsável: <b>não definido</b></span>
+        <span>Previsão: <b>sem previsão</b></span>
+      </div>
+    </div>
+
+    <p class="after-p">Enquanto a discussão corre, o ponto fica cego. E a responsabilidade não é de ninguém.</p>
+  </div>
+</section>
+
+<section class="tone-1 stmt">
+  <div class="wrap">
+    <p>Em <b>33 anos</b>, a CPN projetou e instalou infraestrutura em mais de <b>30 municípios</b> de <b>7 estados</b>, em cidades onde vivem mais de <b>5 milhões</b> de pessoas.</p>
+    <span class="src">Números do grupo · a confirmar antes da publicação</span>
+  </div>
+</section>
+
+<section class="tone-2" id="infra">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="sec-n"><span class="num">03</span><span class="t">O que fazemos</span></div>
+      <div>
+        <h2>Da infraestrutura à operação, com um responsável</h2>
+        <p class="intro" style="max-width:58ch">Seis frentes, um contrato e um interlocutor. Do levantamento de campo ao contrato de manutenção que mantém o ponto de pé depois da entrega.</p>
+      </div>
+    </div>
+
+    <div class="scope" id="execucao">
+      <a class="row" href="#"><div class="nm">01</div><div class="bd"><h3>Projeto</h3><p>Levantamento de campo, definição de pontos, dimensionamento de energia e rede.</p><span class="go">→</span></div></a>
+      <a class="row" href="#"><div class="nm">02</div><div class="bd"><h3>Infraestrutura</h3><p>Poste, caixa, aterramento, alimentação e proteção contra surto.</p><span class="go">→</span></div></a>
+      <a class="row" href="#"><div class="nm">03</div><div class="bd"><h3>Conectividade</h3><p>A rede que liga cada ponto ao centro de controle.</p><span class="go">→</span></div></a>
+      <a class="row" href="#"><div class="nm">04</div><div class="bd"><h3>Equipamentos</h3><p>Câmeras, leitoras de placa, terminais e sensores instalados e configurados.</p><span class="go">→</span></div></a>
+      <a class="row" href="#"><div class="nm">05</div><div class="bd"><h3>Centro de controle</h3><p>A sala de operação completa, do mobiliário ao videowall.</p><span class="go">→</span></div></a>
+      <a class="row" href="#"><div class="nm">06</div><div class="bd"><h3>Manutenção</h3><p>Contrato de continuidade, com prazo de atendimento definido.</p><span class="go">→</span></div></a>
+    </div>
+    <p class="scope-note">Cada frente abre a página de infraestrutura</p>
+  </div>
+</section>
+
+<section class="tone-1" id="grupo">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="sec-n"><span class="num">04</span><span class="t">O grupo</span></div>
+      <div><h2>Infraestrutura e plataforma, no mesmo contrato</h2></div>
+    </div>
+
+    <div class="duo">
+      <div>
+        <div class="who">Executa</div>
+        <h3>CPN Tecnologia</h3>
+        <p>A infraestrutura que fica na rua: projeto, obra, energia, conectividade, equipamentos e manutenção.</p>
+        <div class="mk">Desde 1993 · Pinhais/PR</div>
+      </div>
+      <div>
+        <div class="who">Desenvolve</div>
+        <h3>CCONet Sistemas</h3>
+        <p>A plataforma HUB4 Cities, que roda sobre essa infraestrutura e unifica a operação de segurança pública.</p>
+        <a class="out" href="https://www.cconet.com.br">Conheça a plataforma
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="duo-f">As duas empresas são do mesmo grupo e operam no mesmo endereço, o que significa que o município resolve software e obra com um interlocutor só.</div>
+  </div>
+</section>
+
+<section class="tone-1" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="sec-n"><span class="num">05</span><span class="t">Parceiros</span></div>
+      <div>
+        <h2>Com quem trabalhamos</h2>
+        <p class="intro" style="max-width:56ch">Em obra pública, a marca do fabricante que você instala é parte da credencial.</p>
+      </div>
+    </div>
+    <div class="part">
+      <div>logo do fabricante</div><div>logo do fabricante</div><div>logo do fabricante</div>
+      <div>logo do fabricante</div><div>logo do fabricante</div><div>logo do fabricante</div>
+    </div>
+    <span class="chip">Lista a confirmar com a CPN</span>
+  </div>
+</section>
+
+<section class="tone-2" id="perguntas">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="sec-n"><span class="num">06</span><span class="t">Perguntas</span></div>
+      <div><h2>O que o comprador público pergunta antes</h2></div>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary><span class="qn">01</span>A CPN vende equipamento ou só instala?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="pend">Resposta a definir</span><br>É a primeira pergunta do comprador público e muda o enquadramento da página inteira. Precisa ser respondida pela diretoria antes da publicação.</div>
+      </details>
+      <details>
+        <summary><span class="qn">02</span>Trabalham em qualquer município do Brasil?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">Hoje a operação cobre sete estados. Para municípios fora dessa área, o atendimento é avaliado caso a caso, considerando o porte do projeto e a estrutura local de apoio.</div>
+      </details>
+      <details>
+        <summary><span class="qn">03</span>Dá para contratar a infraestrutura sem a plataforma?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="pend">Resposta a definir</span><br>Decisão comercial relevante. Se a resposta for sim, abre um mercado que o grupo hoje não atende: o município que já tem software de outro fornecedor.</div>
+      </details>
+      <details>
+        <summary><span class="qn">04</span>Quem mantém o sistema depois de instalado?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="pend">Contrato a descrever</span><br>O contrato de manutenção precisa ser descrito aqui: o que cobre, qual o prazo de atendimento e como se pede o chamado.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato" style="padding-block:72px">
+  <div class="wrap cta-in">
+    <div>
+      <h2>Vai planejar o monitoramento da sua cidade?</h2>
+      <p>Fale com quem executa. Levantamento de campo, dimensionamento e estimativa de fases para a sua cidade.</p>
+    </div>
+    <a class="btn" href="#">Falar com a engenharia
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <img class="lg" src="img/cpn.png" alt="CPN Tecnologia">
+        <p>Infraestrutura para a segurança pública municipal. Projeto, execução e manutenção desde 1993.</p>
+      </div>
+      <div>
+        <h4>Infraestrutura</h4>
+        <ul>
+          <li><a href="#">Projeto</a></li>
+          <li><a href="#">Obra e instalação</a></li>
+          <li><a href="#">Conectividade</a></li>
+          <li><a href="#">Centro de controle</a></li>
+          <li><a href="#">Manutenção</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">A CPN Tecnologia</a></li>
+          <li><a href="#">Para o setor público</a></li>
+          <li><a href="#">O grupo</a></li>
+          <li><a href="https://www.cconet.com.br">CCONet Sistemas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <div class="addr">
+          <b>Rua Terra Rica, 449</b>
+          Emiliano Perneta<br>Pinhais, Paraná
+        </div>
+        <span class="chip">Telefone e e-mail a definir</span>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>© 2026 CPN Tecnologia LTDA</span>
+      <span>CNPJ 73.327.280/0001-10</span>
+    </div>
+  </div>
+</footer>
+
+</body></html>
