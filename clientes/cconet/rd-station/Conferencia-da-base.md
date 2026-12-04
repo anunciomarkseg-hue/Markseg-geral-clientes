@@ -4,6 +4,12 @@ Arquivo de origem: `Emails_clientes_cconet.xlsx` (colunas Empresa | Contato | E-
 Arquivo gerado para importar: `base-contatos-rd-station.csv`
 Data da conferência: 04/12/2026
 
+## Estado do site, verificado em 04/12/2026
+
+O site novo está no ar. `/`, `/hub4-cities/`, `/a-cconet/`, `/cases/`, `/integrador/` e
+`/contato/` respondem 200, com o menu reconstruído e "Muralha Digital®" fora da navegação.
+Não há mais nada bloqueando o disparo do lado da página de destino.
+
 ## Números
 
 | | |
@@ -68,7 +74,7 @@ Os quatro e-mails foram escritos para gestão pública. Falam "a gestão públic
 
 Isso não invalida o disparo: um anúncio de reposicionamento de marca é relevante para o parceiro também, e a copy fala da gestão pública em terceira pessoa, então não soa errado. Mas duas decisões ficam com você:
 
-- O CTA do e-mail 4 pode ser "Seja um integrador CCONet" em vez de "Fale com a CCONet", se o objetivo com essa base for canal.
+- O CTA do e-mail 4 pode ser "Seja um integrador CCONet" em vez de "Fale com a CCONet", se o objetivo com essa base for canal. A página `/integrador/` já está publicada e se chama "Seja Integrador CCONet | Represente a Plataforma HUB4": o destino certo para esse público existe e está pronto.
 - Se existir outra base, de prefeituras e secretarias, ela é a destinatária natural desta sequência, e esta aqui pediria uma versão com um parágrafo sobre o programa de integradores.
 
 ### 6. Calendário

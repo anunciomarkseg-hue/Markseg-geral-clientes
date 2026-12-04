@@ -20,7 +20,7 @@ Nenhum travessão foi usado.
 - **Assunto:** A CCONet mudou. E não foi apenas o nome.
 - **Preheader:** Conheça o HUB4 Cities, o novo ecossistema de tecnologia para cidades inteligentes.
 - **Headline:** Uma nova forma de conectar a cidade.
-- **CTA:** Conheça o HUB4 Cities → `https://www.cconet.com.br/`
+- **CTA:** Conheça o HUB4 Cities → `https://www.cconet.com.br/hub4-cities/`
 
 **Corpo**
 
@@ -49,7 +49,7 @@ Porque uma cidade verdadeiramente inteligente não precisa simplesmente de mais 
 - **Assunto:** O que muda com o HUB4 Cities?
 - **Preheader:** As soluções que você já conhece agora fazem parte de um ecossistema muito maior.
 - **Headline:** De soluções isoladas a um ecossistema completo.
-- **CTA:** Conheça o novo ecossistema CCONet → `https://www.cconet.com.br/`
+- **CTA:** Conheça o novo ecossistema CCONet → `https://www.cconet.com.br/hub4-cities/`
 
 **Corpo**
 
@@ -79,7 +79,7 @@ Em vez de informações fragmentadas entre diferentes operações, o HUB4 Cities
 - **Assunto:** Segurança e mobilidade agora falam a mesma língua
 - **Preheader:** Conheça duas frentes do HUB4 Cities que transformam dados urbanos em capacidade de resposta.
 - **Headline:** Uma cidade que enxerga melhor, responde melhor.
-- **CTA:** Conheça as soluções do HUB4 Cities → `https://www.cconet.com.br/`
+- **CTA:** Conheça as soluções do HUB4 Cities → `https://www.cconet.com.br/hub4-cities/`
 
 **Corpo**
 

@@ -96,13 +96,17 @@ errado no template, você corrige uma vez só.
    domínios da lista usam Microsoft 365, 7 usam Google Workspace e 5 usam provedores
    nacionais (Locaweb, Hostinger, UHServer, SecureServer, Cloudostec).
 4. **Clique nos botões.** Os quatro CTAs apontam para:
-   - E-mails 1, 2 e 3 → `https://www.cconet.com.br/`
+   - E-mails 1, 2 e 3 → `https://www.cconet.com.br/hub4-cities/`
    - E-mail 4 → `https://www.cconet.com.br/contato/`
 
-   As duas URLs estão de pé hoje. **Se a home nova for publicada antes do disparo,
-   reconfira**, porque o e-mail 1 promete "Conheça o HUB4 Cities" e a home atual ainda
-   está com a nomenclatura antiga e com "Muralha Digital®" no menu. Disparar a sequência
-   antes de a home nova estar no ar entrega uma promessa que a página não cumpre.
+   Verificado em 04/12/2026: as duas páginas respondem 200 e já estão com o site novo
+   no ar. O site inteiro da reestruturação foi publicado, com `/hub4-cities/`,
+   `/a-cconet/`, `/cases/`, `/integrador/` e `/contato/`, o menu reconstruído e
+   "Muralha Digital®" fora da navegação.
+
+   Por isso os três primeiros CTAs apontam para `/hub4-cities/` e não para a home: a
+   página do ecossistema agora existe e é exatamente o que a copy promete. Mandar para
+   a home faria o leitor procurar sozinho.
 5. **UTM.** Se quiser medir no GA4, acrescente nos links:
    `?utm_source=rdstation&utm_medium=email&utm_campaign=hub4-cities-lancamento&utm_content=email-1`
    trocando o `utm_content` em cada um dos quatro.
@@ -129,9 +133,13 @@ pela manhã é o melhor horário.
 ## O que ficou pendente de decisão sua
 
 1. Tirar ou manter `tst.contratos@outlook.com` e `nfe@dgt.com.br` no primeiro disparo.
-2. Se o CTA do e-mail 4 vira "Seja um integrador CCONet", já que a base é de parceiros
-   e não de gestores públicos. Ver item 5 da `Conferencia-da-base.md`.
-3. Data de início, já que a copy foi escrita para agosto.
+2. Se o CTA do e-mail 4 vira **"Seja um integrador CCONet"** apontando para
+   `https://www.cconet.com.br/integrador/`, já que a base é de parceiros e não de
+   gestores públicos. Essa página existe e está no ar, com o título "Seja Integrador
+   CCONet | Represente a Plataforma HUB4". Se você quiser essa troca, é uma linha no
+   HTML do e-mail 4 e eu faço. Ver item 5 da `Conferencia-da-base.md`.
+3. Data de início, já que a copy foi escrita para agosto. O site novo já está no ar,
+   então não há mais nada bloqueando o disparo do lado da página de destino.
 4. Remetente e autenticação de domínio no RD Station.
 
 ## Observação sobre os nomes das telas
