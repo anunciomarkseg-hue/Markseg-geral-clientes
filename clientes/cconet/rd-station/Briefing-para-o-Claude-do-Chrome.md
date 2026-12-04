@@ -30,15 +30,35 @@ Depois, crie uma segmentação chamada `HUB4 Cities lançamento`, com o critéri
 **Não inclua na segmentação** estes dois endereços, que estão na base mas foram vetados:
 `tst.contratos@outlook.com` e `nfe@dgt.com.br`.
 
+## Tarefa 0 · Antes de tudo, o domínio
+
+Tem um aviso no topo da conta: "Existem domínios não propagados na sua conta".
+Clique em **Verificar domínios** e me diga o estado do `cconet.com.br`: SPF, DKIM e
+DMARC, cada um válido ou não.
+
+Isso vem primeiro porque sem autenticação o disparo cai em spam. Se não estiver
+propagado, pare e me avise. Os rascunhos podem ser criados do mesmo jeito, mas o
+agendamento fica travado até resolver.
+
 ## Tarefa 2 · Criar quatro e-mails como rascunho
 
-Tenho quatro arquivos HTML prontos. Para cada um:
+A tela de criação do RD tem quatro etapas numa lista: **Destinatários**, **Assunto**,
+**Remetente** e **Conteúdo**, cada uma com um botão Editar. Para cada um dos quatro
+e-mails:
 
 1. Crie um e-mail novo, do tipo e-mail único.
-2. Na escolha do editor, use a opção de HTML ou importar HTML, não o editor visual.
-3. Cole o conteúdo inteiro do arquivo, da primeira à última linha. Não reescreva nada.
-4. Preencha assunto e preheader conforme a tabela.
-5. Salve como rascunho. **Não agende e não envie.**
+2. **Destinatários:** selecione a segmentação `HUB4 Cities lançamento`, criada na
+   tarefa 1.
+3. **Assunto:** preencha conforme a tabela abaixo. O campo de preheader (às vezes
+   chamado de prévia ou preview) costuma estar nessa mesma etapa, logo abaixo do
+   assunto. Se estiver, preencha também. Se não encontrar, me avise: o preheader já
+   está embutido no HTML, então não é fatal, mas o campo do RD é melhor.
+4. **Remetente:** confirme que está CCONet, `comercial@cconet.com.br`. No print que
+   tenho, essa etapa já aparece configurada.
+5. **Conteúdo:** aqui vai o HTML. Procure a opção de código ou importar HTML, não o
+   editor de arrastar. Cole o conteúdo inteiro do arquivo, da primeira à última linha.
+   Não reescreva nada, não "melhore" o código, não troque fontes nem cores.
+6. Salve como rascunho. **Não agende e não envie.**
 
 | Arquivo | Assunto | Preheader |
 |---|---|---|
